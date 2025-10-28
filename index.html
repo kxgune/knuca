@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Діагностика Технічного Стану Будівель</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Система Діагностики Технічного Стану Будівель</h1>
+        
+        <div id="input-section">
+            <h2>Вхідні Дані: Оцінки Експертів</h2>
+
+            <div class="controls">
+                <button class="primary-btn" onclick="system.startCalculation()">Розпочати Розрахунок</button>
+                <button class="secondary-btn" onclick="showExpertModal()">Додати Експерта</button>
+                <button class="secondary-btn" onclick="showDefectModal()">Додати Дефект</button>
+                <button class="secondary-btn" onclick="system.loadInitialData()">Завантажити Приклад</button>
+                <input type="file" id="file-input" accept=".csv, .json" style="display: none;" onchange="system.handleFileUpload(event)">
+            </div>
+            
+            <div id="table-wrapper">
+                <table id="data-table">
+                    <thead>
+                        <tr id="defect-names-row">
+                            <th>Експерт</th>
+                            <th>Дії</th>
+                        </tr>
+                    </thead>
+                    <tbody id="evaluations-body">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="results-section">
+            <h2>Результати Розрахунку</h2>
+            <div id="calculation-steps">
+                </div>
+            <div id="final-result-message">
+                </div>
+        </div>
+    </div>
+    
+    <div id="expert-modal" class="modal-overlay" onclick="if(event.target === this) closeModal('expert-modal')">
+        <div class="modal-content">
+            <h3>Додати Нового Експерта</h3>
+            <form id="expert-form">
+                <label for="expert-surname">Прізвище:</label>
+                <input type="text" id="expert-surname" required>
+
+                <label for="expert-name">Ім'я:</label>
+                <input type="text" id="expert-name" required>
+
+                <label for="expert-age">Вік:</label>
+                <input type="number" id="expert-age" min="18" max="100" value="40" required>
+
+                <div class="modal-actions">
+                    <button type="submit" class="primary-btn save-btn">Зберегти</button>
+                    <button type="button" class="secondary-btn close-btn" onclick="closeModal('expert-modal')">Скасувати</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="defect-modal" class="modal-overlay" onclick="if(event.target === this) closeModal('defect-modal')">
+        <div class="modal-content">
+            <h3>Додати Новий Дефект</h3>
+            <form id="defect-form">
+                <label for="defect-description">Опис Дефекту (Пошкодження):</label>
+                <input type="text" id="defect-description" required>
+
+                <div class="modal-actions">
+                    <button type="submit" class="primary-btn save-btn">Зберегти</button>
+                    <button type="button" class="secondary-btn close-btn" onclick="closeModal('defect-modal')">Скасувати</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
